@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* 自定义主题变量 - 品牌色彩系统 */
+@theme {
+  /* 品牌主色调 */
+  --color-primary: #2563eb;      /* 科技蓝 */
+  --color-primary-dark: #1d4ed8; /* 深科技蓝 */
+  --color-primary-light: #3b82f6; /* 浅科技蓝 */
+  --color-primary-50: #eff6ff;   /* 科技蓝50 */
+  --color-primary-100: #dbeafe;  /* 科技蓝100 */
+  
+  /* 品牌辅助色 */
+  --color-secondary: #f97316;    /* 活力橙 */
+  --color-secondary-dark: #ea580c; /* 深活力橙 */
+  --color-secondary-light: #fb923c; /* 浅活力橙 */
+  --color-secondary-50: #fff7ed;  /* 活力橙50 */
+  --color-secondary-100: #ffedd5; /* 活力橙100 */
+  
+  /* 中性色 */
+  --color-background: #ffffff;
+  --color-surface: #f9fafb;
+  --color-text: #1f2937;         /* 深灰 */
+  --color-text-light: #6b7280;   /* 中灰 */
+  --color-text-lighter: #9ca3af; /* 浅灰 */
+  --color-border: #e5e7eb;
+  
+  /* 功能色 */
+  --color-success: #10b981;      /* 成功绿 */
+  --color-warning: #f59e0b;      /* 警告黄 */
+  --color-error: #ef4444;        /* 错误红 */
+  --color-info: #3b82f6;         /* 信息蓝 */
+  
+  --font-family-sans: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'Courier New', monospace;
+  
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-light);
+}
+
+/* 选择文本样式 */
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* 聚焦样式 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 工具类 */
+.container-custom {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding: 0 4rem;
+  }
+}
+
+/* 动画类 */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 响应式工具 */
+.mobile-only {
+  @media (min-width: 768px) {
+    display: none !important;
+  }
+}
+
+.desktop-only {
+  @media (max-width: 767px) {
+    display: none !important;
+  }
+}
